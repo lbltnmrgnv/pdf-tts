@@ -11,8 +11,11 @@ interface BookDao {
   @Query("SELECT * FROM books ORDER BY createdAt DESC")
   fun observeBooks(): Flow<List<BookEntity>>
 
-  @Insert
+  @Insert(onConflict = OnConflictStrategy.ABORT)
   suspend fun insertBook(book: BookEntity): Long
+
+  @Query("SELECT * FROM books WHERE id = :bookId")
+  suspend fun getBook(bookId: Long): BookEntity?
 
   @Query("DELETE FROM books WHERE id = :bookId")
   suspend fun deleteBook(bookId: Long)
@@ -22,6 +25,9 @@ interface BookDao {
 interface ChunkDao {
   @Query("SELECT * FROM chunks WHERE bookId = :bookId ORDER BY idx ASC")
   fun observeChunks(bookId: Long): Flow<List<ChunkEntity>>
+
+  @Query("SELECT * FROM chunks WHERE bookId = :bookId ORDER BY idx ASC")
+  suspend fun getChunks(bookId: Long): List<ChunkEntity>
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun insertChunks(chunks: List<ChunkEntity>)

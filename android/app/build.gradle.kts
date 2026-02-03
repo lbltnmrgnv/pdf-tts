@@ -32,6 +32,7 @@ android {
 dependencies {
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.lifecycle.runtime.ktx)
+  implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.activity.compose)
 
   implementation(platform(libs.compose.bom))
@@ -46,6 +47,8 @@ dependencies {
 
   implementation(libs.retrofit)
   implementation(libs.retrofit.converter.moshi)
+  implementation(libs.moshi)
+  implementation(libs.moshi.kotlin)
   implementation(libs.okhttp)
   implementation(libs.okhttp.logging)
 }

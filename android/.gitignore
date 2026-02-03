@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+**/.gradle/
+local.properties
+
+# Build outputs
+**/build/
+
+# IntelliJ/AS
+.idea/
+*.iml
+
+# Keys
+*.jks
+*.keystore

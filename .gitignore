@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Android
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+.gradle/
+build/
+**/build/
+
+# Node / backend (if Node is used)
+node_modules/
+.env
+
+# Misc
+*.log
